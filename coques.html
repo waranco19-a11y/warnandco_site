@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warm&Co - Coques</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0a0a;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .storm-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            background: #0a0a0a;
+            overflow: hidden;
+        }
+
+        .lightning { position: absolute; width: 2px; background: linear-gradient(to bottom,#fff,#ccc,transparent); animation: lightning 3s infinite; opacity:0; }
+        .lightning:nth-child(1) { left: 5%; animation-delay: 0s; height:180px;}
+        .lightning:nth-child(2) { left: 15%; animation-delay:1s; height:220px;}
+        .lightning:nth-child(3) { left: 25%; animation-delay:2s; height:200px;}
+        .lightning:nth-child(4) { left: 35%; animation-delay:0.5s; height:210px;}
+        .lightning:nth-child(5) { left: 50%; animation-delay:1.5s; height:190px;}
+        .lightning:nth-child(6) { left: 65%; animation-delay:2.5s; height:230px;}
+        .lightning:nth-child(7) { left: 75%; animation-delay:3s; height:180px;}
+        .lightning:nth-child(8) { left: 85%; animation-delay:0.7s; height:200px;}
+        @keyframes lightning {0%,90%,100%{opacity:0;}5%,10%{opacity:1;box-shadow:0 0 20px #fff,0 0 40px #ccc;}}
+
+        .rain { position:absolute;width:2px;height:20px;background:rgba(255,255,255,0.2);animation:rain 0.5s linear infinite; }
+        @keyframes rain {0%{transform:translateY(-100%);}100%{transform:translateY(100vh);}}
+
+        .glow-text{ text-shadow:0 0 10px rgba(255,255,255,0.6);}
+        .hover-glow:hover{ color:#fff; text-shadow:0 0 10px #fff;}
+        .card{ background:#1a1a1a; border-radius:16px; padding:24px; transition:transform 0.3s ease, box-shadow 0.3s ease; }
+        .card:hover{ transform:translateY(-5px); box-shadow:0 0 20px #fff;}
+    </style>
+</head>
+<body>
+
+    <div class="storm-bg">
+        <div class="lightning"></div><div class="lightning"></div><div class="lightning"></div><div class="lightning"></div>
+        <div class="lightning"></div><div class="lightning"></div><div class="lightning"></div><div class="lightning"></div>
+        <div id="rain-container"></div>
+    </div>
+    <script>
+        const rainContainer=document.getElementById('rain-container');
+        for(let i=0;i<150;i++){let drop=document.createElement('div');drop.className='rain';
+        drop.style.left=Math.random()*100+'vw';
+        drop.style.animationDelay=(Math.random()*2)+'s';
+        drop.style.height=10+Math.random()*20+'px';
+        rainContainer.appendChild(drop);}
+    </script>
+
+    <header class="bg-black bg-opacity-80 backdrop-blur-lg sticky top-0 z-50 px-6 py-4 flex justify-between items-center">
+        <h1 class="text-3xl font-bold text-white glow-text">Warm&Co</h1>
+        <nav class="space-x-6 hidden md:flex">
+            <a href="index.html" class="hover-glow font-medium">Accueil</a>
+            <a href="coques.html" class="hover-glow font-medium">Coques</a>
+            <a href="accessoires.html" class="hover-glow font-medium">Accessoires</a>
+            <a href="brumes.html" class="hover-glow font-medium">Brumes</a>
+        </nav>
+    </header>
+
+    <section class="flex flex-col justify-center items-center text-center py-20 px-6">
+        <h2 class="text-5xl md:text-6xl font-bold mb-6 glow-text">Nos Coques Stylées</h2>
+        <p class="text-gray-300 mb-8 max-w-2xl">Choisissez parmi nos modèles : UN!K, Togethere, Warm. Protection et style garantis.</p>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="card">
+            <h3 class="text-xl font-bold mb-2">UN!K</h3>
+            <p class="text-gray-300">Design unique et audacieux pour votre téléphone.</p>
+        </div>
+        <div class="card">
+            <h3 class="text-xl font-bold mb-2">Togethere</h3>
+            <p class="text-gray-300">Coque qui rassemble style et sécurité.</p>
+        </div>
+        <div class="card">
+            <h3 class="text-xl font-bold mb-2">Warm</h3>
+            <p class="text-gray-300">Notre classique revisité pour un look moderne.</p>
+        </div>
+    </section>
+
+    <footer class="bg-black bg-opacity-80 backdrop-blur-lg text-white mt-16 py-12 px-6 relative">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <h3 class="text-xl font-bold mb-4 glow-text">À propos de Warm&Co</h3>
+                <p class="text-gray-300">Un univers où style et audace se rencontrent.</p>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold mb-4 glow-text">Réseaux sociaux</h3>
+                <p class="text-gray-300">Suivez-nous et commandez directement :</p>
+                <ul class="mt-2 space-y-1">
+                    <li><a href="https://www.instagram.com/warm_and.co?igsh=eXAzeDQxazRsZWFs&utm_source=qr" target="_blank" class="text-white hover:underline flex items-center gap-2">Instagram 📸</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold mb-4 glow-text">Contact</h3>
+                <p class="text-gray-300">Email : contact@warmco.com</p>
+                <p class="text-gray-300">Tel : +33 6 12 34 56 78</p>
+            </div>
+        </div>
+        <p class="text-center text-gray-500 mt-8">&copy; 2025 Warm&Co. Tous droits réservés.</p>
+        <a href="https://www.instagram.com/warm_and.co?igsh=eXAzeDQxazRsZWFs&utm_source=qr" target="_blank"
+           class="fixed bottom-6 right-6 bg-white hover:bg-gray-200 text-black px-4 py-3 rounded-full font-semibold shadow-lg flex items-center gap-2">
+            Commander sur Insta 📸
+        </a>
+    </footer>
+
+</body>
+</html>

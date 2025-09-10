@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warm&Co - Protection & Style</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: #0a0a0a;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Background éclairs */
+        .lightning-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(ellipse at center, #1a1a1a 0%, #0a0a0a 70%);
+        }
+        
+        .lightning {
+            position: absolute;
+            width: 2px;
+            background: linear-gradient(to bottom, #ffffff, #cccccc, transparent);
+            animation: lightning 3s infinite;
+            opacity: 0;
+        }
+        .lightning:nth-child(1) { left: 10%; animation-delay: 0s; height: 200px; }
+        .lightning:nth-child(2) { left: 25%; animation-delay: 1s; height: 150px; }
+        .lightning:nth-child(3) { left: 40%; animation-delay: 2s; height: 180px; }
+        .lightning:nth-child(4) { left: 60%; animation-delay: 0.5s; height: 220px; }
+        .lightning:nth-child(5) { left: 75%; animation-delay: 1.5s; height: 160px; }
+        .lightning:nth-child(6) { left: 90%; animation-delay: 2.5s; height: 190px; }
+        @keyframes lightning {
+            0%, 90%, 100% { opacity: 0; }
+            5%, 10% { opacity: 1; box-shadow: 0 0 20px #ffffff, 0 0 40px #cccccc; }
+        }
+
+        /* Text glow */
+        .glow-text {
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Navbar link hover */
+        .hover-glow:hover {
+            color: #ffffff;
+            text-shadow: 0 0 10px #ffffff;
+        }
+
+        /* Hero button */
+        .hero-btn {
+            background: linear-gradient(to right, #ffffff, #cccccc);
+            color: #0a0a0a;
+            padding: 12px 32px;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .hero-btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(to right, #cccccc, #ffffff);
+        }
+
+        /* Lecteur audio */
+        .audio-player {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.7);
+            padding: 10px 20px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+        }
+        .audio-btn {
+            background: #ffffff;
+            color: #0a0a0a;
+            padding: 6px 12px;
+            border-radius: 9999px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .audio-btn:hover {
+            background: #cccccc;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Lightning Background -->
+    <div class="lightning-bg">
+        <div class="lightning"></div>
+        <div class="lightning"></div>
+        <div class="lightning"></div>
+        <div class="lightning"></div>
+        <div class="lightning"></div>
+        <div class="lightning"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-black bg-opacity-80 backdrop-blur-lg sticky top-0 z-50 px-6 py-4 flex justify-between items-center">
+        <h1 class="text-3xl font-bold text-white glow-text">
+            Warm&Co
+        </h1>
+        <nav class="space-x-6 hidden md:flex">
+            <a href="#accueil" class="hover-glow font-medium">Accueil</a>
+            <a href="coques.html" class="hover-glow font-medium">Coques</a>
+            <a href="accessoires.html" class="hover-glow font-medium">Accessoires</a>
+            <a href="brumes.html" class="hover-glow font-medium">Brumes</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="flex flex-col justify-center items-center text-center py-36 px-6">
+        <h2 class="text-5xl md:text-6xl font-bold mb-6 glow-text">Protection & Style Unique</h2>
+        <p class="text-lg md:text-xl mb-8 text-gray-300 max-w-2xl">
+            Bienvenue dans l’univers Warm&Co, où élégance, mystère et créativité se rencontrent. Découvrez nos coques, accessoires et brumes pour hommes et femmes.
+        </p>
+        <a href="brumes.html" class="hero-btn">Découvrir nos brumes</a>
+        <a href="coques.html" class="hero-btn mt-4">Découvrir nos coques</a>
+    </section>
+
+    <!-- About Section -->
+    <section class="max-w-6xl mx-auto px-6 py-16 text-center">
+        <h3 class="text-4xl font-bold mb-6 glow-text">À propos de Warm&Co</h3>
+        <p class="text-gray-300 mb-6">
+            Warm&Co est une marque pensée pour les jeunes audacieux qui veulent exprimer leur style tout en protégeant leurs appareils. Nos produits allient design, originalité et qualité premium.
+        </p>
+        <p class="text-gray-300">
+            Chaque création, que ce soit nos coques uniques, nos accessoires stylés ou nos brumes envoûtantes, est conçue pour vous démarquer et vivre pleinement votre identité.
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black bg-opacity-80 backdrop-blur-lg text-white mt-16 py-12 px-6 relative">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Infos Warm&Co -->
+            <div>
+                <h3 class="text-xl font-bold mb-4 glow-text">À propos de Warm&Co</h3>
+                <p class="text-gray-300">Un univers où style, mystère et audace se rencontrent. Nos créations sont pensées pour ceux qui veulent se démarquer.</p>
+            </div>
+            <!-- Réseaux sociaux -->
+            <div>
+                <h3 class="text-xl font-bold mb-4 glow-text">Réseaux sociaux</h3>
+                <p class="text-gray-300">Suivez-nous et commandez directement :</p>
+                <ul class="mt-2 space-y-1">
+                    <li>
+                        <a href="https://www.instagram.com/warm_and.co?igsh=eXAzeDQxazRsZWFs&utm_source=qr" target="_blank" class="text-white hover:underline flex items-center gap-2">
+                            Instagram 📸
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <!-- Contact -->
+            <div>
+                <h3 class="text-xl font-bold mb-4 glow-text">Contact</h3>
+                <p class="text-gray-300">Email : contact@warmco.com</p>
+                <p class="text-gray-300">Tel : +33 6 12 34 56 78</p>
+            </div>
+        </div>
+        <p class="text-center text-gray-500 mt-8">&copy; 2025 Warm&Co. Tous droits réservés.</p>
+
+        <!-- Bouton Instagram flottant -->
+        <a href="https://www.instagram.com/warm_and.co?igsh=eXAzeDQxazRsZWFs&utm_source=qr" target="_blank"
+           class="fixed bottom-6 right-6 bg-white hover:bg-gray-200 text-black px-4 py-3 rounded-full font-semibold shadow-lg flex items-center gap-2">
+            Commander sur Insta 📸
+        </a>
+    </footer>
+
+    <!-- Lecteur Audio -->
+    <div class="audio-player">
+        <button id="playPause" class="audio-btn">⏸️</button>
+        <span>Musique douce Warm&Co</span>
+        <audio id="music" loop autoplay>
+            <source src="musique-douce.mp3" type="audio/mpeg">
+            Votre navigateur ne supporte pas la lecture audio.
+        </audio>
+    </div>
+
+    <script>
+        const music = document.getElementById('music');
+        const playPause = document.getElementById('playPause');
+
+        playPause.addEventListener('click', () => {
+            if(music.paused){
+                music.play();
+                playPause.textContent = '⏸️';
+            } else {
+                music.pause();
+                playPause.textContent = '▶️';
+            }
+        });
+    </script>
+
+</body>
+</html>
