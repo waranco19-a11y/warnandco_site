@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Warm&Co - Brumes</title>
+    <title>Wrn&Co - Brumes</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
@@ -78,6 +78,25 @@
             transform: translateY(-5px);
             box-shadow: 0 0 20px #fff;
         }
+
+        /* Flèche retour */
+        .back-arrow {
+            position: fixed;
+            bottom: 6rem;
+            left: 1rem;
+            background: #fff;
+            color: #0a0a0a;
+            padding: 12px 16px;
+            border-radius: 9999px;
+            font-weight: bold;
+            text-decoration: none;
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+            transition: all 0.3s ease;
+        }
+        .back-arrow:hover {
+            transform: scale(1.1);
+            background: #cccccc;
+        }
     </style>
 </head>
 <body>
@@ -111,7 +130,7 @@
 
     <!-- Header -->
     <header class="bg-black bg-opacity-80 backdrop-blur-lg sticky top-0 z-50 px-6 py-4 flex justify-between items-center">
-        <h1 class="text-3xl font-bold text-white glow-text">Warm&Co</h1>
+        <h1 class="text-3xl font-bold text-white glow-text">Wrn&Co</h1>
         <nav class="space-x-6 hidden md:flex">
             <a href="index.html" class="hover-glow font-medium">Accueil</a>
             <a href="coques.html" class="hover-glow font-medium">Coques</a>
@@ -124,14 +143,14 @@
     <section class="flex flex-col justify-center items-center text-center py-20 px-6">
         <h2 class="text-5xl md:text-6xl font-bold mb-6 glow-text">Nos Brumes Envoûtantes</h2>
         <p class="text-gray-300 mb-8 max-w-2xl">
-            Découvrez nos brumes pour hommes et femmes : Warm Mystique, Sous le Soleil, Warm Vanille, Paradise Sweet.
+            Découvrez nos brumes pour hommes et femmes : Wrn Mystique, Sous le Soleil, Wrn Vanille, Paradise Sweet.
         </p>
     </section>
 
     <!-- Products Section -->
     <section class="max-w-6xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         <div class="card">
-            <h3 class="text-xl font-bold mb-2">Warm Mystique</h3>
+            <h3 class="text-xl font-bold mb-2">Wrn Mystique</h3>
             <p class="text-gray-300">Pour hommes, senteur mystérieuse et intense.</p>
         </div>
         <div class="card">
@@ -139,7 +158,7 @@
             <p class="text-gray-300">Pour hommes, senteur fraîche et lumineuse.</p>
         </div>
         <div class="card">
-            <h3 class="text-xl font-bold mb-2">Warm Vanille</h3>
+            <h3 class="text-xl font-bold mb-2">Wrn Vanille</h3>
             <p class="text-gray-300">Pour femmes, douceur gourmande et réconfortante.</p>
         </div>
         <div class="card">
@@ -152,7 +171,7 @@
     <footer class="bg-black bg-opacity-80 backdrop-blur-lg text-white mt-16 py-12 px-6 relative">
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
             <div>
-                <h3 class="text-xl font-bold mb-4 glow-text">À propos de Warm&Co</h3>
+                <h3 class="text-xl font-bold mb-4 glow-text">À propos de Wrn&Co</h3>
                 <p class="text-gray-300">Un univers où style et audace se rencontrent.</p>
             </div>
             <div>
@@ -166,15 +185,18 @@
             </div>
             <div>
                 <h3 class="text-xl font-bold mb-4 glow-text">Contact</h3>
-                <p class="text-gray-300">Email : contact@warmco.com</p>
+                <p class="text-gray-300">Email : contact@wrnco.com</p>
                 <p class="text-gray-300">Tel : +33 6 12 34 56 78</p>
             </div>
         </div>
-        <p class="text-center text-gray-500 mt-8">&copy; 2025 Warm&Co. Tous droits réservés.</p>
+        <p class="text-center text-gray-500 mt-8">&copy; 2025 Wrn&Co. Tous droits réservés.</p>
         <a href="https://www.instagram.com/warm_and.co?igsh=eXAzeDQxazRsZWFs&utm_source=qr" target="_blank"
            class="fixed bottom-6 right-6 bg-white hover:bg-gray-200 text-black px-4 py-3 rounded-full font-semibold shadow-lg flex items-center gap-2">
             Commander sur Insta 📸
         </a>
+
+        <!-- Flèche retour accueil -->
+        <a href="index.html" class="back-arrow">⬅ Accueil</a>
     </footer>
 
 </body>
